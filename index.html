@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Um Pedido Muito Especial</title>
+    <!-- Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes do Google: Playfair Display e Great Vibes para o toque romântico -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones elegantes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti para a celebração final -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle, #4a0007 0%, #1a0003 100%);
+            overflow-x: hidden;
+        }
+        .font-romance {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Brilho dourado premium */
+        .gold-glow {
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.6), 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        .border-gold {
+            border-color: #d4af37;
+        }
+        .bg-gold {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+        }
+        .text-gold {
+            color: #d4af37;
+        }
+        /* Animação de pulsação do coração de ouro */
+        @keyframes pulse-gold {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.6)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.9)); }
+        }
+        .heart-pulse {
+            animation: pulse-gold 2s infinite ease-in-out;
+        }
+        /* Partículas de corações no fundo */
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+            animation: floatUp 6s linear infinite;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* Transições de ecrã */
+        .screen-transition {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Personalização da barra de scroll */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center relative px-4 py-8 text-white select-none">
+
+    <!-- Corações a flutuar em segundo plano -->
+    <div id="heartsContainer" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Painel Principal com moldura dourada real -->
+    <main class="w-full max-w-lg bg-[#2d0004]/95 border-2 border-[#d4af37]/70 rounded-3xl p-6 md:p-8 shadow-2xl relative z-10 backdrop-blur-sm text-center flex flex-col items-center min-h-[400px] justify-center">
+        
+        <!-- Cantos Dourados Decorativos -->
+        <div class="absolute top-2 left-2 text-[#d4af37]/40 text-xl"><i class="fas fa-wind"></i></div>
+        <div class="absolute top-2 right-2 text-[#d4af37]/40 text-xl"><i class="fas fa-wind fa-flip-horizontal"></i></div>
+        <div class="absolute bottom-2 left-2 text-[#d4af37]/40 text-xl"><i class="fas fa-wind fa-flip-vertical"></i></div>
+        <div class="absolute bottom-2 right-2 text-[#d4af37]/40 text-xl"><i class="fas fa-wind fa-flip-horizontal fa-flip-vertical"></i></div>
+
+        <!-- Ecrã 1: O Envelope Secreto -->
+        <div id="screenEnvelope" class="w-full flex flex-col items-center py-6 screen-transition">
+            <h1 class="font-romance text-5xl md:text-6xl text-gold gold-glow mb-4">À Mulher da Minha Vida...</h1>
+            <p class="text-sm md:text-base text-gray-300 max-w-xs mb-8 font-light">Guardo aqui uma mensagem muito importante, escrita com todo o meu amor para ti.</p>
+            
+            <!-- Envelope Interativo -->
+            <div onclick="openLetter()" class="cursor-pointer group flex flex-col items-center">
+                <div class="heart-pulse text-red-600 text-6xl md:text-7xl mb-6 relative">
+                    <i class="fas fa-heart text-red-600"></i>
+                    <i class="fas fa-sparkles absolute -top-2 -right-2 text-gold text-xl animate-bounce"></i>
+                </div>
+                <div class="bg-gold text-black font-semibold px-8 py-3.5 rounded-full shadow-lg transform group-hover:scale-105 transition-all duration-300 tracking-wide font-serif-elegant">
+                    Abrir com Amor <i class="fas fa-envelope-open-text ml-2"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ecrã 2: A Carta de Amor e o Pedido -->
+        <div id="screenLetter" class="w-full hidden flex-col items-center opacity-0 screen-transition">
+            <div class="text-[#d4af37] text-2xl mb-4">
+                <i class="fas fa-scroll"></i>
+            </div>
+            
+            <h2 class="font-romance text-4xl md:text-5xl text-gold mb-4">Minha Linda...</h2>
+
+            <!-- Texto romântico focado no feminino -->
+            <div class="bg-black/30 border border-[#d4af37]/20 p-5 rounded-2xl max-h-60 overflow-y-auto mb-6 text-left text-sm md:text-base leading-relaxed text-gray-200 custom-scrollbar">
+                <p class="mb-4">
+                    Desde o primeiro momento em que as nossas vidas se cruzaram, percebi que havia algo de incrivelmente único em ti. O teu sorriso ilumina o meu mundo de uma forma que mais ninguém consegue, e o teu abraço tornou-se o meu lugar favorito na Terra.
+                </p>
+                <p class="mb-4">
+                    A cada conversa, a cada detalhe e a cada momento juntas, o meu carinho e admiração por ti só crescem. Amo a mulher incrível que és, o teu jeito doce, a tua força e a cumplicidade linda que partilhamos. Não consigo imaginar o meu futuro sem ti ao meu lado para crescermos e sermos felizes juntas.
+                </p>
+                <p class="font-serif-elegant italic text-gold text-center text-lg mt-2">
+                    "Contigo, o mundo é muito mais bonito."
+                </p>
+            </div>
+
+            <!-- O Grande Pedido -->
+            <div class="my-2">
+                <p class="font-serif-elegant text-lg md:text-xl text-white/90 font-medium mb-1">Por isso, tenho uma pergunta muito importante...</p>
+                <h3 class="font-romance text-5xl md:text-6xl text-gold gold-glow my-2">Queres ser a minha namorada?</h3>
+            </div>
+
+            <!-- Botões de Decisão -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center w-full mt-6 relative min-h-[120px]">
+                <!-- Botão SIM -->
+                <button id="btnYes" onclick="acceptedProposal()" class="bg-gold text-black font-bold text-lg px-12 py-4 rounded-full shadow-lg hover:shadow-yellow-500/50 transform hover:scale-110 active:scale-95 transition-all duration-300 w-full sm:w-auto z-10">
+                    <i class="fas fa-heart mr-2 text-red-700 animate-pulse"></i> SIM!
+                </button>
+                
+                <!-- Botão NÃO (Foge ao toque/passagem do rato) -->
+                <button id="btnNo" class="border-2 border-red-500/80 text-red-200 font-semibold text-lg px-8 py-3 rounded-full hover:bg-red-950/40 transition-all duration-100 w-full sm:w-auto sm:absolute z-20">
+                    Não <i class="fas fa-times ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Ecrã 3: Sucesso e Celebração (Letra corrigida e ultra-elegante) -->
+        <div id="screenSuccess" class="w-full hidden flex-col items-center py-6 opacity-0 screen-transition">
+            <div class="text-gold text-7xl mb-4 animate-bounce">
+                <i class="fas fa-crown"></i>
+            </div>
+            
+            <!-- Letra direita, legível, imponente e belíssima em Serif -->
+            <h2 class="font-serif-elegant text-4xl md:text-5xl font-black tracking-wider text-gold gold-glow mb-4 uppercase">
+                Ela disse Sim!
+            </h2>
+            
+            <p class="font-serif-elegant text-2xl text-white mb-6">O início da nossa linda história juntas ❤️</p>
+            
+            <div class="bg-black/30 border border-[#d4af37]/30 p-6 rounded-2xl max-w-sm mb-6 text-center">
+                <p class="text-gray-200 italic">
+                    "Prometo amar-te, apoiar-te e fazer de tudo para te ver sorrir todos os dias. Tu és o meu presente mais bonito."
+                </p>
+            </div>
+
+            <!-- Selo de Compromisso Oficial -->
+            <div class="border-2 border-[#d4af37] p-2 rounded-full inline-block">
+                <div class="bg-[#d4af37] text-black font-serif-elegant font-bold px-6 py-1.5 rounded-full text-xs uppercase tracking-widest">
+                    Oficialmente Namoradas
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="mt-8 text-xs text-gold/40 z-10 text-center flex flex-col items-center gap-2">
+        <span>Feito com todo o amor do mundo para a minha rapariga perfeita. ✨</span>
+    </footer>
+
+    <!-- Javascript Interativo -->
+    <script>
+        const btnNo = document.getElementById('btnNo');
+        const btnYes = document.getElementById('btnYes');
+        const heartsContainer = document.getElementById('heartsContainer');
+
+        const screenEnvelope = document.getElementById('screenEnvelope');
+        const screenLetter = document.getElementById('screenLetter');
+        const screenSuccess = document.getElementById('screenSuccess');
+
+        // Gerar partículas de corações no ecrã de fundo
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            
+            const isGold = Math.random() > 0.6;
+            heart.innerHTML = `<i class="fas fa-heart" style="color: ${isGold ? '#d4af37' : '#9b1c1c'}"></i>`;
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+            
+            const duration = Math.random() * 4 + 4;
+            heart.style.animationDuration = duration + 's';
+            
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // Inicia chuva de corações suave de fundo
+        setInterval(createHeart, 450);
+
+        // Abrir a carta e revelar o pedido
+        function openLetter() {
+            screenEnvelope.classList.add('hidden');
+            screenLetter.classList.remove('hidden');
+            
+            setTimeout(() => {
+                screenLetter.classList.remove('opacity-0');
+            }, 50);
+        }
+
+        // Lógica inteligente de fuga do botão "Não"
+        function moveButtonNo() {
+            const container = btnNo.parentElement;
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = btnNo.getBoundingClientRect();
+
+            // Delimita uma área de fuga divertida à volta do centro do ecrã
+            const maxX = Math.min(window.innerWidth - btnRect.width - 20, 250);
+            const minX = -100;
+            const maxY = 120;
+            const minY = -120;
+
+            const randomX = Math.random() * (maxX - minX) + minX;
+            const randomY = Math.random() * (maxY - minY) + minY;
+
+            btnNo.style.position = 'absolute';
+            btnNo.style.transition = 'all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1)';
+            btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        // Ativa o movimento de fuga do botão "Não"
+        btnNo.addEventListener('mouseenter', moveButtonNo);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Impede o clique físico em ecrãs táteis
+            moveButtonNo();
+        });
+        btnNo.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButtonNo();
+        });
+        btnNo.addEventListener('focus', moveButtonNo);
+
+        // Quando o pedido é aceito
+        function acceptedProposal() {
+            screenLetter.classList.add('hidden');
+            screenSuccess.classList.remove('hidden');
+
+            setTimeout(() => {
+                screenSuccess.classList.remove('opacity-0');
+            }, 50);
+
+            // Explosão mágica de confetes dourados e vermelhos
+            triggerConfetti();
+        }
+
+        // Função para lançar confetes no momento da celebração
+        function triggerConfetti() {
+            const duration = 6 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 60 * (timeLeft / duration);
+                
+                // Explosões de confetes dourados e vermelhos
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                    colors: ['#d4af37', '#aa7c11', '#9b1c1c', '#f3e5ab']
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#d4af37', '#aa7c11', '#9b1c1c', '#f3e5ab']
+                }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
+
